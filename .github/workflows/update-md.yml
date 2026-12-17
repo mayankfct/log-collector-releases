@@ -1,0 +1,30 @@
+# Lives in mayankfct/log-collector-releases at .github/workflows/update-md.yml
+# next to tools/make_update_md.py (copy it to the same path in that repo).
+# Rewrites UPDATE.md whenever a release is published, edited or deleted.
+name: update-md
+on:
+  release:
+    types: [published, edited, deleted, released]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-md
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate UPDATE.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/make_update_md.py -n 5 --repo "$GITHUB_REPOSITORY" -o UPDATE.md
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add UPDATE.md
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: refresh UPDATE.md"
+          git push

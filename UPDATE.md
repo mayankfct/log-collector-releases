@@ -1,0 +1,72 @@
+# Release contents
+
+Generated from `mayankfct/log-collector-releases`. Last 5 releases, newest first. Do not edit by hand: this file is rewritten whenever a release is published or edited.
+
+An updater takes the newest release that carries *its own* asset, so a release with few assets only updates those collectors. Hosts of the others stay on the last release that has their asset.
+
+## Releases
+
+| Release | Date | Title | Assets | Latest |
+|---|---|---|---:|:---:|
+| [v0.7.27](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.27) | 2026-12-11 | winfileserver-collector (Windows file servers: who changed which file, when and how) | 2 |  |
+| [v0.7.26](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.26) | 2026-12-11 | ad-collector fix (Forwarded Events on WEF collectors, System32 log files) | 3 |  |
+| [v0.7.25](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.25) | 2026-12-11 | synology-collector (update mirror, update command, setup database prompt) | 37 | **Latest** |
+| [v0.7.24](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.24) | 2026-12-09 | - | 37 |  |
+| [v0.7.23](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.23) | 2026-12-05 | - | 34 |  |
+
+## Asset matrix
+
+✅ present, ➖ not in that release.
+
+| Collector | Platform | v0.7.27 | v0.7.26 | v0.7.25 | v0.7.24 | v0.7.23 |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| ad-collector | Windows | ➖ | ✅ | ✅ | ✅ | ✅ |
+| ad-collector | Windows 7 / 2008 R2 | ➖ | ✅ | ✅ | ✅ | ✅ |
+| azure-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| azure-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| azure-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| centos7-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| centos7-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| db-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| db-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| db-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| db-collector | Windows 7 / 2008 R2 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| linux-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| linux-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| log-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| log-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| log-collector | Linux x86_64 (legacy) | ➖ | ➖ | ✅ | ✅ | ✅ |
+| log-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| log-collector | Windows 7 / 2008 R2 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| mongo-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| mongo-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| mongo-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| oraclelinux-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| oraclelinux-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| redhat-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ➖ |
+| redhat-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ➖ |
+| redhat-collector | Linux x86_64 (legacy) | ➖ | ➖ | ✅ | ✅ | ➖ |
+| rocky-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| rocky-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| synology-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| synology-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| synology-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| trend-collector | Linux ARM64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| trend-collector | Linux x86_64 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| trend-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| windows-collector | Windows | ➖ | ➖ | ✅ | ✅ | ✅ |
+| windows-collector | Windows 7 / 2008 R2 | ➖ | ➖ | ✅ | ✅ | ✅ |
+| winfileserver-collector | Windows | ✅ | ➖ | ➖ | ➖ | ➖ |
+| (checksums) | - | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+## Missing from each release
+
+Compared with every asset seen in the releases above. Long lists are shown as a count; the matrix has the names.
+
+| Release | Missing Windows `.exe` | Missing Linux | Other |
+|---|---|---|---|
+| v0.7.27 | single-collector release: only the assets listed above are meant to be in it | | |
+| v0.7.26 | single-collector release: only the assets listed above are meant to be in it | | |
+| v0.7.25 | `winfileserver-collector.exe` | none | none |
+| v0.7.24 | `winfileserver-collector.exe` | none | none |
+| v0.7.23 | `winfileserver-collector.exe` | `redhat-collector-linux-aarch64`, `redhat-collector-linux-x86_64`, `redhat-collector-linux-x86_64-legacy` | none |
