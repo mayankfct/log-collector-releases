@@ -55,12 +55,13 @@ def main():
     ap.add_argument("--repo", default=DEFAULT_REPO)
     a = ap.parse_args()
 
-    rels = [r for r in gh_json(f"repos/{a.repo}/releases?per_page={max(a.n, 1) * 2}")
-            if not r.get("draft")][: a.n]
+    raw = [r for r in gh_json(f"repos/{a.repo}/releases?per_page=100") if not r.get("draft")]
+    raw.sort(key=lambda r: r.get("published_at") or r["created_at"], reverse=True)
+    rels = raw[: a.n]
     if not rels:
         sys.exit("no releases found")
 
-    sets = {r["tag_name"]: {x["name"] for x in r["assets"]} for r in rels}
+    sets = {r["tag_name"]: {x["name"] for x in r["assets"] if x.get("state", "uploaded") == "uploaded" and x.get("size", 1) > 0} for r in rels}
     tags = [r["tag_name"] for r in rels]
     union = sorted(set().union(*sets.values()))
 
@@ -95,22 +96,31 @@ def main():
         L.append(f"| {col} | {plat} | " + " | ".join(cell(name in sets[t]) for t in tags) + " |")
 
     L.append("\n## Missing from each release\n")
-    L.append("Compared with every asset seen in the releases above. Long lists are shown as a count; "
-             "the matrix has the names.\n")
-    L.append("| Release | Missing Windows `.exe` | Missing Linux | Other |")
-    L.append("|---|---|---|---|")
-    for t in tags:
-        # anything present in another shown release but not in this one
-        miss = sorted(set(union) - sets[t])
-        if len(sets[t] - {"SHA256SUMS"}) <= 4:
-            L.append(f"| {t} | single-collector release: only the assets listed above are meant to be in it | | |")
+    L.append("**Dropped** = was in an older release shown above but is not in this one (a real gap). "
+             "**Added later** = first appears in a newer release (not a gap). "
+             "Long lists show as a count; the matrix has the names.\n")
+    L.append("| Release | Dropped: Windows `.exe` | Dropped: Linux | Dropped: other | Added later |")
+    L.append("|---|---|---|---|---|")
+
+    def fmt(xs):
+        return "none" if not xs else (", ".join(f"`{x}`" for x in xs) if len(xs) <= 4 else f"{len(xs)} assets")
+
+    for i, t in enumerate(tags):
+        colls = {classify(n)[0] for n in sets[t]} - {"(checksums)"}
+        if not colls:
+            L.append(f"| {t} | no assets uploaded yet | | | |")
             continue
-        win = [m for m in miss if m.endswith(".exe")]
-        lin = [m for m in miss if "-linux-" in m]
-        oth = [m for m in miss if m not in win and m not in lin]
-        fmt = lambda xs: "none" if not xs else (", ".join(f"`{x}`" for x in xs) if len(xs) <= 4
-                                                else f"{len(xs)} assets")
-        L.append(f"| {t} | {fmt(win)} | {fmt(lin)} | {fmt(oth)} |")
+        if len(colls) <= 3:
+            L.append(f"| {t} | partial release by design ({', '.join(sorted(colls))}) | | | |")
+            continue
+        older = set().union(*(sets[o] for o in tags[i + 1:])) if i + 1 < len(tags) else set()
+        newer = set().union(*(sets[o] for o in tags[:i])) if i else set()
+        dropped = sorted(older - sets[t])
+        later = sorted(newer - sets[t] - older)
+        win = [m for m in dropped if m.endswith(".exe")]
+        lin = [m for m in dropped if "-linux-" in m]
+        oth = [m for m in dropped if m not in win and m not in lin]
+        L.append(f"| {t} | {fmt(win)} | {fmt(lin)} | {fmt(oth)} | {fmt(later)} |")
 
     text = "\n".join(L) + "\n"
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:

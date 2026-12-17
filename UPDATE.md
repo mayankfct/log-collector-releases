@@ -61,12 +61,12 @@ An updater takes the newest release that carries *its own* asset, so a release w
 
 ## Missing from each release
 
-Compared with every asset seen in the releases above. Long lists are shown as a count; the matrix has the names.
+**Dropped** = was in an older release shown above but is not in this one (a real gap). **Added later** = first appears in a newer release (not a gap). Long lists show as a count; the matrix has the names.
 
-| Release | Missing Windows `.exe` | Missing Linux | Other |
-|---|---|---|---|
-| v0.7.27 | single-collector release: only the assets listed above are meant to be in it | | |
-| v0.7.26 | single-collector release: only the assets listed above are meant to be in it | | |
-| v0.7.25 | `winfileserver-collector.exe` | none | none |
-| v0.7.24 | `winfileserver-collector.exe` | none | none |
-| v0.7.23 | `winfileserver-collector.exe` | `redhat-collector-linux-aarch64`, `redhat-collector-linux-x86_64`, `redhat-collector-linux-x86_64-legacy` | none |
+| Release | Dropped: Windows `.exe` | Dropped: Linux | Dropped: other | Added later |
+|---|---|---|---|---|
+| v0.7.27 | partial release by design (winfileserver-collector) | | | |
+| v0.7.26 | partial release by design (ad-collector) | | | |
+| v0.7.25 | none | none | none | `winfileserver-collector.exe` |
+| v0.7.24 | none | none | none | `winfileserver-collector.exe` |
+| v0.7.23 | none | none | none | `redhat-collector-linux-aarch64`, `redhat-collector-linux-x86_64`, `redhat-collector-linux-x86_64-legacy`, `winfileserver-collector.exe` |

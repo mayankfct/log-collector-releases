@@ -1,10 +1,14 @@
 # Lives in mayankfct/log-collector-releases at .github/workflows/update-md.yml
 # next to tools/make_update_md.py (copy it to the same path in that repo).
-# Rewrites UPDATE.md whenever a release is published, edited or deleted.
+# Rewrites UPDATE.md on release events AND on a schedule, because uploading assets
+# to an existing release does not fire a release event: the schedule guarantees the
+# file converges even if an upload lands after the last event.
 name: update-md
 on:
   release:
-    types: [published, edited, deleted, released]
+    types: [published, edited, deleted, released, prereleased, unpublished]
+  schedule:
+    - cron: "*/20 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,12 +18,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Generate UPDATE.md
+      - name: Generate UPDATE.md (retry once after a pause: uploads may still be landing)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/make_update_md.py -n 5 --repo "$GITHUB_REPOSITORY" -o UPDATE.md
+        run: |
+          python3 tools/make_update_md.py -n 5 --repo "$GITHUB_REPOSITORY" -o UPDATE.md
+          if [ "${{ github.event_name }}" = "release" ]; then
+            sleep 90
+            python3 tools/make_update_md.py -n 5 --repo "$GITHUB_REPOSITORY" -o UPDATE.md
+          fi
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
@@ -27,4 +37,8 @@ jobs:
           git add UPDATE.md
           git diff --cached --quiet && exit 0
           git commit -m "docs: refresh UPDATE.md"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase -q && git push && exit 0
+            sleep 5
+          done
+          exit 1
