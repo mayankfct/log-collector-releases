@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Generate UPDATE.md (retry once after a pause: uploads may still be landing)
+      - name: Generate UPDATE.md (retries once after a pause for late uploads)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
