@@ -8,7 +8,7 @@ An updater takes the newest release that carries *its own* asset, so a release w
 
 | Release | Date | Title | Assets | Latest |
 |---|---|---|---:|:---:|
-| [v0.7.28](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.28) | 2026-12-18 | windows-collector (a stopped collector comes back by itself; the supervisor owns restarts) | 3 | **Latest** |
+| [v0.7.28](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.28) | 2026-12-18 | windows-collector (a stopped collector comes back by itself; the supervisor owns restarts) | 5 | **Latest** |
 | [v0.7.27](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.27) | 2026-12-11 | winfileserver-collector (Windows file servers: who changed which file, when and how) | 2 |  |
 | [v0.7.26](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.26) | 2026-12-11 | ad-collector fix (Forwarded Events on WEF collectors, System32 log files) | 3 |  |
 | [v0.7.25](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.25) | 2026-12-11 | synology-collector (update mirror, update command, setup database prompt) | 37 |  |
@@ -36,8 +36,8 @@ An updater takes the newest release that carries *its own* asset, so a release w
 | log-collector | Linux ARM64 | ➖ | ➖ | ➖ | ✅ | ✅ |
 | log-collector | Linux x86_64 | ➖ | ➖ | ➖ | ✅ | ✅ |
 | log-collector | Linux x86_64 (legacy) | ➖ | ➖ | ➖ | ✅ | ✅ |
-| log-collector | Windows | ➖ | ➖ | ➖ | ✅ | ✅ |
-| log-collector | Windows 7 / 2008 R2 | ➖ | ➖ | ➖ | ✅ | ✅ |
+| log-collector | Windows | ✅ | ➖ | ➖ | ✅ | ✅ |
+| log-collector | Windows 7 / 2008 R2 | ✅ | ➖ | ➖ | ✅ | ✅ |
 | mongo-collector | Linux ARM64 | ➖ | ➖ | ➖ | ✅ | ✅ |
 | mongo-collector | Linux x86_64 | ➖ | ➖ | ➖ | ✅ | ✅ |
 | mongo-collector | Windows | ➖ | ➖ | ➖ | ✅ | ✅ |
@@ -65,7 +65,7 @@ An updater takes the newest release that carries *its own* asset, so a release w
 
 | Release | Dropped: Windows `.exe` | Dropped: Linux | Dropped: other | Added later |
 |---|---|---|---|---|
-| v0.7.28 | partial release by design (windows-collector) | | | |
+| v0.7.28 | partial release by design (log-collector, windows-collector) | | | |
 | v0.7.27 | partial release by design (winfileserver-collector) | | | |
 | v0.7.26 | partial release by design (ad-collector) | | | |
 | v0.7.25 | none | none | none | `winfileserver-collector.exe` |
