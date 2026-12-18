@@ -8,7 +8,7 @@ An updater takes the newest release that carries *its own* asset, so a release w
 
 | Release | Date | Title | Assets | Latest |
 |---|---|---|---:|:---:|
-| [v0.7.29](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.29) | 2026-12-18 | ad-collector and winfileserver-collector (clean event values; a stopped collector comes back by itself) | 5 |  |
+| [v0.7.29](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.29) | 2026-12-18 | ad-collector, winfileserver-collector and oraclelinux-collector (clean event values; a stopped collector comes back by itself) | 6 |  |
 | [v0.7.28](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.28) | 2026-12-18 | windows-collector (a stopped collector comes back by itself; the supervisor owns restarts) | 5 | **Latest** |
 | [v0.7.27](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.27) | 2026-12-11 | winfileserver-collector (Windows file servers: who changed which file, when and how) | 2 |  |
 | [v0.7.26](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.26) | 2026-12-11 | ad-collector fix (Forwarded Events on WEF collectors, System32 log files) | 3 |  |
@@ -41,7 +41,7 @@ An updater takes the newest release that carries *its own* asset, so a release w
 | mongo-collector | Linux ARM64 | ➖ | ➖ | ➖ | ➖ | ✅ |
 | mongo-collector | Linux x86_64 | ➖ | ➖ | ➖ | ➖ | ✅ |
 | mongo-collector | Windows | ➖ | ➖ | ➖ | ➖ | ✅ |
-| oraclelinux-collector | Linux ARM64 | ➖ | ➖ | ➖ | ➖ | ✅ |
+| oraclelinux-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ✅ |
 | oraclelinux-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ✅ |
 | redhat-collector | Linux ARM64 | ➖ | ➖ | ➖ | ➖ | ✅ |
 | redhat-collector | Linux x86_64 | ➖ | ➖ | ➖ | ➖ | ✅ |
