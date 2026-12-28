@@ -8,55 +8,55 @@ An updater takes the newest release that carries *its own* asset, so a release w
 
 | Release | Date | Title | Assets | Latest |
 |---|---|---|---:|:---:|
+| [v0.7.31](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.31) | 2026-12-28 | windows-collector (compliance log types, rollback, library security fixes) | 3 |  |
 | [v0.7.30](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.30) | 2026-12-22 | every collector (SOC pack additions, extra sources from the portal, AD account list, file-tailer fixes) | 38 | **Latest** |
 | [v0.7.29](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.29) | 2026-12-18 | ad-collector, winfileserver-collector and oraclelinux-collector (clean event values; a stopped collector comes back by itself) | 6 |  |
 | [v0.7.28](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.28) | 2026-12-18 | windows-collector (a stopped collector comes back by itself; the supervisor owns restarts) | 5 |  |
 | [v0.7.27](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.27) | 2026-12-11 | winfileserver-collector (Windows file servers: who changed which file, when and how) | 2 |  |
-| [v0.7.26](https://github.com/mayankfct/log-collector-releases/releases/tag/v0.7.26) | 2026-12-11 | ad-collector fix (Forwarded Events on WEF collectors, System32 log files) | 3 |  |
 
 ## Asset matrix
 
 ✅ present, ➖ not in that release.
 
-| Collector | Platform | v0.7.30 | v0.7.29 | v0.7.28 | v0.7.27 | v0.7.26 |
+| Collector | Platform | v0.7.31 | v0.7.30 | v0.7.29 | v0.7.28 | v0.7.27 |
 |---|---|:---:|:---:|:---:|:---:|:---:|
-| ad-collector | Windows | ✅ | ✅ | ➖ | ➖ | ✅ |
-| ad-collector | Windows 7 / 2008 R2 | ✅ | ✅ | ➖ | ➖ | ✅ |
-| azure-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| azure-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| azure-collector | Windows | ✅ | ➖ | ➖ | ➖ | ➖ |
-| centos7-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| centos7-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| db-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| db-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| db-collector | Windows | ✅ | ➖ | ➖ | ➖ | ➖ |
-| db-collector | Windows 7 / 2008 R2 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| linux-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| linux-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| log-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| log-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| log-collector | Linux x86_64 (legacy) | ✅ | ➖ | ➖ | ➖ | ➖ |
-| log-collector | Windows | ✅ | ➖ | ✅ | ➖ | ➖ |
-| log-collector | Windows 7 / 2008 R2 | ✅ | ➖ | ✅ | ➖ | ➖ |
-| mongo-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| mongo-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| mongo-collector | Windows | ✅ | ➖ | ➖ | ➖ | ➖ |
-| oraclelinux-collector | Linux ARM64 | ✅ | ✅ | ➖ | ➖ | ➖ |
-| oraclelinux-collector | Linux x86_64 | ✅ | ✅ | ➖ | ➖ | ➖ |
-| redhat-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| redhat-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| redhat-collector | Linux x86_64 (legacy) | ✅ | ➖ | ➖ | ➖ | ➖ |
-| rocky-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| rocky-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| synology-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| synology-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| synology-collector | Windows | ✅ | ➖ | ➖ | ➖ | ➖ |
-| trend-collector | Linux ARM64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| trend-collector | Linux x86_64 | ✅ | ➖ | ➖ | ➖ | ➖ |
-| trend-collector | Windows | ✅ | ➖ | ➖ | ➖ | ➖ |
-| windows-collector | Windows | ✅ | ➖ | ✅ | ➖ | ➖ |
-| windows-collector | Windows 7 / 2008 R2 | ✅ | ➖ | ✅ | ➖ | ➖ |
-| winfileserver-collector | Windows | ✅ | ✅ | ➖ | ✅ | ➖ |
+| ad-collector | Windows | ➖ | ✅ | ✅ | ➖ | ➖ |
+| ad-collector | Windows 7 / 2008 R2 | ➖ | ✅ | ✅ | ➖ | ➖ |
+| azure-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| azure-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| azure-collector | Windows | ➖ | ✅ | ➖ | ➖ | ➖ |
+| centos7-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| centos7-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| db-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| db-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| db-collector | Windows | ➖ | ✅ | ➖ | ➖ | ➖ |
+| db-collector | Windows 7 / 2008 R2 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| linux-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| linux-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| log-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| log-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| log-collector | Linux x86_64 (legacy) | ➖ | ✅ | ➖ | ➖ | ➖ |
+| log-collector | Windows | ➖ | ✅ | ➖ | ✅ | ➖ |
+| log-collector | Windows 7 / 2008 R2 | ➖ | ✅ | ➖ | ✅ | ➖ |
+| mongo-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| mongo-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| mongo-collector | Windows | ➖ | ✅ | ➖ | ➖ | ➖ |
+| oraclelinux-collector | Linux ARM64 | ➖ | ✅ | ✅ | ➖ | ➖ |
+| oraclelinux-collector | Linux x86_64 | ➖ | ✅ | ✅ | ➖ | ➖ |
+| redhat-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| redhat-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| redhat-collector | Linux x86_64 (legacy) | ➖ | ✅ | ➖ | ➖ | ➖ |
+| rocky-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| rocky-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| synology-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| synology-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| synology-collector | Windows | ➖ | ✅ | ➖ | ➖ | ➖ |
+| trend-collector | Linux ARM64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| trend-collector | Linux x86_64 | ➖ | ✅ | ➖ | ➖ | ➖ |
+| trend-collector | Windows | ➖ | ✅ | ➖ | ➖ | ➖ |
+| windows-collector | Windows | ✅ | ✅ | ➖ | ✅ | ➖ |
+| windows-collector | Windows 7 / 2008 R2 | ✅ | ✅ | ➖ | ✅ | ➖ |
+| winfileserver-collector | Windows | ➖ | ✅ | ✅ | ➖ | ✅ |
 | (checksums) | - | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Missing from each release
@@ -65,8 +65,8 @@ An updater takes the newest release that carries *its own* asset, so a release w
 
 | Release | Dropped: Windows `.exe` | Dropped: Linux | Dropped: other | Added later |
 |---|---|---|---|---|
+| v0.7.31 | partial release by design (windows-collector) | | | |
 | v0.7.30 | none | none | none | none |
 | v0.7.29 | partial release by design (ad-collector, oraclelinux-collector, winfileserver-collector) | | | |
 | v0.7.28 | partial release by design (log-collector, windows-collector) | | | |
 | v0.7.27 | partial release by design (winfileserver-collector) | | | |
-| v0.7.26 | partial release by design (ad-collector) | | | |
